@@ -17,7 +17,7 @@ dirs:
 
 ../include/BTConfig.H: BTConfig.H
 	@echo "+++ installing BattleTris configuration file"
-	sh ../bin/install-sh -c -m 0444 BTConfig.H ../include/BTConfig.H
+	$(INSTALL) -c -m 0444 BTConfig.H ../include/BTConfig.H
 
 src: dirs
 	@echo "+++ building BattleTris include directory"

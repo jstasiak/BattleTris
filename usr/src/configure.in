@@ -7,13 +7,18 @@ AC_PREREQ(2.1)
 
 AC_LANG_CPLUSPLUS
 
-AC_CONFIG_AUX_DIR(../bin)
 AC_CONFIG_HEADER(BTConfig.H)
 
 AC_PROG_CXX
-AC_PROG_INSTALL
 AC_PROG_RANLIB
 AC_PROG_MAKE_SET
+
+AC_PATH_PROG(INSTALL, install, false)
+if test "x$INSTALL" = "xfalse"
+then
+   AC_MSG_ERROR([Cannot find install program])
+fi
+AC_SUBST(INSTALL)
 
 AC_PATH_PROG(RM, rm, false)
 AC_PATH_PROG(AR, ar, false)
